@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Skyfall Isles, a floating island block sandbox where gravity flips"></canvas>
+</div>
+
+<div class="screen" id="title-screen">
+  <div class="panel title-panel">
+    <p class="eyebrow">a floating island sandbox</p>
+    <h1>SKYFALL<span>ISLES</span></h1>
+    <p class="tagline">Mine the floating isles. Build on their undersides.<br>Gravity flips every forty seconds.</p>
+    <div class="title-actions">
+      <button id="play-btn" class="btn">Play</button>
+      <button id="how-btn" class="btn ghost" aria-expanded="false">How to play</button>
+      <label class="seed-field">Seed
+        <input id="seed-input" type="text" inputmode="numeric" placeholder="random" maxlength="9" autocomplete="off">
+      </label>
+    </div>
+    <div class="how" id="how-panel" hidden>
+      <div><b>Goal</b><span>Gather all 6 sky-gems, then reach the <em>Sky Anchor</em> at the centre of the world.</span></div>
+      <div><b>Move</b><span>A / D or ← / → &nbsp;·&nbsp; Jump W / ↑ / Space, always with gravity</span></div>
+      <div><b>Blocks</b><span>Hold left mouse to mine · right mouse to place · <kbd>Q</kbd> swaps for trackpads</span></div>
+      <div><b>Touch</b><span><kbd>◀</kbd> <kbd>▶</kbd> move · JUMP leaps · hold the sky to mine · BUILD switches to placing · tap a hotbar slot</span></div>
+      <div><b>Hotbar</b><span><kbd>1</kbd>–<kbd>8</kbd> picks a block; mined blocks go into your pack</span></div>
+      <div><b>Twist</b><span>Every 40s gravity reverses: you fall up and land on the isles' undersides</span></div>
+      <div><b>Care</b><span>Storm wisps cost a heart · falling into the void costs a heart</span></div>
+      <div><b>Keys</b><span><kbd>Esc</kbd> pause &nbsp; <kbd>M</kbd> mute &nbsp; <kbd>R</kbd> restart (from pause)</span></div>
+    </div>
+    <p class="hint" id="title-hint">Enter a seed or leave it blank for a new world</p>
+  </div>
+</div>
+
+<div class="screen" id="pause-screen" hidden>
+  <div class="panel small-panel">
+    <p class="eyebrow">weights suspended</p>
+    <h2>Paused</h2>
+    <p class="tagline" id="pause-note">The sky waits.</p>
+    <div class="title-actions column">
+      <button id="resume-btn" class="btn">Resume</button>
+      <button id="restart-btn" class="btn ghost">Restart run</button>
+    </div>
+    <p class="hint">Esc or P to resume · R restarts</p>
+  </div>
+</div>
+
+<div class="screen" id="win-screen" hidden>
+  <div class="panel small-panel win-panel">
+    <p class="eyebrow">anchor awakened</p>
+    <h2>Sky Anchor Reached</h2>
+    <p class="tagline">Six gems, one anchored sky. The isles hold.</p>
+    <dl class="stats" id="win-stats"></dl>
+    <button id="win-again-btn" class="btn">Play again</button>
+  </div>
+</div>
+
+<div class="screen" id="over-screen" hidden>
+  <div class="panel small-panel over-panel">
+    <p class="eyebrow">lost to the sky</p>
+    <h2>The Sky Took You</h2>
+    <p class="tagline" id="over-reason">You fell into the void.</p>
+    <dl class="stats" id="over-stats"></dl>
+    <button id="over-again-btn" class="btn">Try again</button>
+  </div>
+</div>
+
+<div id="touch-layer" class="touch-layer">
+  <div class="touch-move">
+    <button class="touch-btn" type="button" data-touch="left" aria-label="Move left">◀</button>
+    <button class="touch-btn" type="button" data-touch="right" aria-label="Move right">▶</button>
+  </div>
+  <div class="touch-actions">
+    <div class="touch-row">
+      <button class="touch-btn small" type="button" data-touch="build" aria-label="Toggle build mode" aria-pressed="false">BUILD</button>
+      <button class="touch-btn small" type="button" data-touch="pause" aria-label="Pause">❚❚</button>
+    </div>
+    <button class="touch-btn jump" type="button" data-touch="jump" aria-label="Jump">JUMP</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
